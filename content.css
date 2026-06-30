@@ -1,0 +1,183 @@
+/* ---------- Bouton flottant ---------- */
+
+#temu-fav-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  background: #ffffff;
+  color: #ff5722;
+  border: 2px solid #ff5722;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+#temu-fav-button:hover {
+  background: #ff5722;
+  color: #ffffff;
+}
+
+#temu-fav-button.temu-fav-active {
+  background: #ff5722;
+  color: #ffffff;
+}
+
+/* ---------- Coeur sur les cartes produits ---------- */
+
+.temu-fav-card-heart {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: #999;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: all 0.15s ease;
+}
+
+.temu-fav-card-heart:hover {
+  color: #ff5722;
+  transform: scale(1.1);
+}
+
+.temu-fav-card-heart-active {
+  color: #ff5722;
+}
+
+body.temu-fav-modal-open .temu-fav-card-heart {
+  display: none !important;
+}
+
+/* ---------- Panneau liste des favoris (in-page) ---------- */
+
+#temu-fav-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  z-index: 999999;
+  width: 420px;
+  max-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+#temu-fav-panel.temu-fav-panel-open {
+  max-height: 640px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#temu-fav-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #ff5722;
+  color: white;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+#temu-fav-panel-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#temu-fav-panel-list {
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+#temu-fav-panel-empty {
+  padding: 30px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.temu-fav-panel-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  align-items: flex-start;
+}
+
+.temu-fav-panel-item img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.temu-fav-panel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.temu-fav-panel-info a {
+  font-size: 14px;
+  color: #222;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.temu-fav-panel-info a:hover {
+  color: #ff5722;
+}
+
+.temu-fav-panel-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff5722;
+  margin-top: 4px;
+}
+
+.temu-fav-panel-remove {
+  border: none;
+  background: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.temu-fav-panel-remove:hover {
+  color: #e53935;
+}
